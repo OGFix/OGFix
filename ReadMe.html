@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OGFix Gdańsk - Profesjonalny Serwis GSM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* === VARIABLES === */
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #1d1d1f;
+            --accent-color: #0071e3;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --background: #ffffff;
+            --section-gray: #f5f5f7;
+        }
+
+        /* === RESET === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            background-color: var(--background);
+            color: var(--primary-color);
+            overflow-x: hidden;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1 {
+            font-size: 56px;
+            line-height: 1.07143;
+            font-weight: 700;
+            letter-spacing: -0.005em;
+        }
+
+        h2 {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 700;
+            letter-spacing: -0.003em;
+        }
+
+        h3 {
+            font-size: 28px;
+            line-height: 1.14286;
+            font-weight: 600;
+            letter-spacing: 0.007em;
+        }
+
+        p {
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 400;
+            letter-spacing: 0.011em;
+        }
+
+        /* === NAVIGATION === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-container {
+            max-width: 980px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 22px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 48px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #000000 0%, #1d1d1f 100%);
+            color: var(--text-primary);
+            padding: 0 22px;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            margin-bottom: 16px;
+            background: linear-gradient(45deg, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 28px;
+            margin-bottom: 32px;
+            color: var(--text-secondary);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 48px;
+        }
+
+        /* === SERVICES SECTION === */
+        .services {
+            padding: 120px 22px;
+            background: var(--section-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .services-grid {
+            max-width: 980px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 48px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 18px;
+            padding: 48px 32px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            color: var(--accent-color);
+        }
+
+        .service-card h3 {
+            margin-bottom: 16px;
+        }
+
+        .service-card p {
+            font-size: 17px;
+            color: var(--text-secondary);
+        }
+
+        /* === LOCATION SECTION === */
+        .location {
+            padding: 120px 22px;
+            text-align: center;
+        }
+
+        .location-info {
+            max-width: 680px;
+            margin: 0 auto 48px;
+        }
+
+        .map-placeholder {
+            background: var(--section-gray);
+            border-radius: 18px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            max-width: 980px;
+        }
+
+        /* === CONTACT SECTION === */
+        .contact {
+            padding: 120px 22px;
+            background: var(--section-gray);
+        }
+
+        .contact-container {
+            max-width: 680px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 18px;
+            padding: 64px 48px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 16px;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            font-size: 17px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #0077ed;
+        }
+
+        /* === SOCIAL LINKS === */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-size: 17px;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--accent-color);
+        }
+
+        .social-icon {
+            font-size: 24px;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: var(--primary-color);
+            color: var(--text-primary);
+            padding: 64px 22px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin: 32px 0;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 32px;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+            }
+            
+            h2 {
+                font-size: 32px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">OGFix</div>
+            <ul class="nav-links">
+                <li><a href="#services">Usługi</a></li>
+                <li><a href="#location">Lokalizacja</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+                <li><a href="#about">O Nas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Profesjonalny Serwis GSM</div>
+            <h1>OGFix Gdańsk</h1>
+            <p>Naprawiamy z pasją. Działamy z precyzją.</p>
+            <div class="social-links">
+                <a href="https://instagram.com/ogfix_gda" class="social-link" target="_blank">
+                    <i class="fab fa-instagram social-icon"></i>
+                    <span>@ogfix_gda</span>
+                </a>
+                <a href="mailto:ogfixgda@outlook.com" class="social-link">
+                    <i class="far fa-envelope social-icon"></i>
+                    <span>ogfixgda@outlook.com</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>Nasze Usługi</h2>
+            <p>Kompleksowa naprawa urządzeń mobilnych</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-mobile-alt service-icon"></i>
+                <h3>Wymiana Wyświetlaczy</h3>
+                <p>Profesjonalna wymiana szyb i wyświetlaczy w każdym modelu smartfona</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-battery-full service-icon"></i>
+                <h3>Wymiana Baterii</h3>
+                <p>Oryginalne baterie z gwarancją, przywracamy pełną żywotność urządzenia</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tools service-icon"></i>
+                <h3>Naprawy Głównej Płyty</h3>
+                <p>Specjalistyczne naprawy elektroniki na poziomie komponentowym</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-camera service-icon"></i>
+                <h3>Naprawy Aparatów</h3>
+                <p>Wymiana i kalibracja modułów aparatów w smartfonach</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-water service-icon"></i>
+                <h3>Naprawy po Zalaniu</h3>
+                <p>Skuteczne usuwanie skutków zalania i korozji</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-unlock service-icon"></i>
+                <h3>Odzyskiwanie Danych</h3>
+                <p>Ratujemy cenne dane z uszkodzonych urządzeń</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section class="location" id="location">
+        <div class="section-title">
+            <h2>Gdzie Nas Znaleźć</h2>
+        </div>
+        <div class="location-info">
+            <h3>Serbska, Gdańsk</h3>
+            <p>Zapraszamy do naszego serwisu w dogodnej lokalizacji w Gdańsku</p>
+        </div>
+        <div class="map-placeholder">
+            <div style="text-align: center;">
+                <i class="fas fa-map-marker-alt" style="font-size: 48px; color: var(--accent-color); margin-bottom: 16px;"></i>
+                <h3>ul. Serbska, Gdańsk</h3>
+                <p style="color: var(--text-secondary); margin-top: 8px;">Dogodny dojazd • Parking w pobliżu</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Opisz Swoją Awarię</h2>
+            <p>Wyślij nam szczegóły - skontaktujemy się z Tobą</p>
+        </div>
+        <div class="contact-container">
+            <form class="contact-form" id="repairForm">
+                <div class="form-group">
+                    <label for="name">Imię i Nazwisko</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Numer Telefonu</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Adres Email</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="device">Marka i Model Urządzenia</label>
+                    <input type="text" id="device" name="device" required placeholder="np. iPhone 13 Pro, Samsung Galaxy S21">
+                </div>
+                
+                <div class="form-group">
+                    <label for="problemType">Rodzaj Usterki</label>
+                    <select id="problemType" name="problemType" required>
+                        <option value="">Wybierz rodzaj usterki...</option>
+                        <option value="display">Pęknięty wyświetlacz/szyba</option>
+                        <option value="battery">Problemy z baterią</option>
+                        <option value="water">Zalanie urządzenia</option>
+                        <option value="camera">Aparat nie działa</option>
+                        <option value="software">Problem z oprogramowaniem</option>
+                        <option value="other">Inna usterka</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problemDescription">Szczegółowy Opis Problemu</label>
+                    <textarea id="problemDescription" name="problemDescription" required placeholder="Opisz dokładnie co się stało z urządzeniem, kiedy problem wystąpił i jakie są objawy..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Wyślij Zgłoszenie
+                </button>
+            </form>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://instagram.com/ogfix_gda" class="social-link" target="_blank">
+                <i class="fab fa-instagram social-icon"></i>
+                <span>Obserwuj nas na Instagramie</span>
+            </a>
+            <a href="mailto:ogfixgda@outlook.com" class="social-link">
+                <i class="far fa-envelope social-icon"></i>
+                <span>Napisz email</span>
+            </a>
+            <a href="tel:+48123456789" class="social-link">
+                <i class="fas fa-phone social-icon"></i>
+                <span>Zadzwoń do nas</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo" style="color: white; margin-bottom: 24px;">OGFix Gdańsk</div>
+            <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto;">
+                Profesjonalny serwis telefonów komórkowych w Gdańsku. Naprawiamy z pasją od 2023 roku.
+            </p>
+            <div class="footer-links">
+                <a href="#services">Usługi</a>
+                <a href="#location">Lokalizacja</a>
+                <a href="#contact">Kontakt</a>
+                <a href="https://instagram.com/ogfix_gda" target="_blank">Instagram</a>
+                <a href="mailto:ogfixgda@outlook.com">Email</a>
+            </div>
+            <div class="copyright">
+                &copy; 2024 OGFix Gdańsk. Wszystkie prawa zastrzeżone.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FORM HANDLING
+        document.getElementById('repairForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                device: document.getElementById('device').value,
+                problemType: document.getElementById('problemType').value,
+                problemDescription: document.getElementById('problemDescription').value
+            };
+            
+            // Create email body
+            const emailBody = `
+Nowe zgłoszenie serwisowe od: ${formData.name}
+
+Dane kontaktowe:
+Telefon: ${formData.phone}
+Email: ${formData.email}
+
+Urządzenie: ${formData.device}
+Rodzaj usterki: ${formData.problemType}
+
+Opis problemu:
+${formData.problemDescription}
+
+---
+Wiadomość wysłana ze strony OGFix Gdańsk
+            `.trim();
+            
+            // Create Instagram DM link (pre-filled message)
+            const instagramMessage = encodeURIComponent(`Cześć! Nazywam się ${formData.name}. Mam problem z ${formData.device}: ${formData.problemDescription}. Proszę o kontakt: ${formData.phone}`);
+            
+            // Offer user choice of contact method
+            const userChoice = confirm('Dziękujemy za zgłoszenie! Czy chcesz teraz:\n\nOK - Przejść na Instagrama i wysłać wiadomość\nAnuluj - Wysłać email');
+            
+            if (userChoice) {
+                // Redirect to Instagram
+                window.open(`https://instagram.com/direct/new?text=${instagramMessage}`, '_blank');
+            } else {
+                // Open email client
+                const mailtoLink = `mailto:ogfixgda@outlook.com?subject=Zgłoszenie serwisowe od ${formData.name}&body=${encodeURIComponent(emailBody)}`;
+                window.location.href = mailtoLink;
+            }
+            
+            // Reset form
+            this.reset();
+        });
+
+        // SMOOTH SCROLLING
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // NAVBAR BACKGROUND ON SCROLL
+        window.addEventListener('scroll', function()
